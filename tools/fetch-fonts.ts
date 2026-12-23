@@ -1,11 +1,12 @@
 // Downloads the font files a film needs into public/fonts/ (only the Noto Sans
 // SC / Noto Serif SC slices its text uses, plus Inter and JetBrains Mono
-// latin). Skips files that already exist. Run with the proxy enabled:
-//   NODE_USE_ENV_PROXY=1 node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/fetch-fonts.ts
+// latin). Skips files that already exist:
+//   node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/fetch-fonts.ts
 // Re-run whenever on-screen text gains new characters.
 // Edit the import below to point at the film's text constant.
 // Source: JIN-motion- scripts/fetch-fonts.ts + scripts/fetch-fonts-free.ts.
 
+import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { getInfo as getInterInfo } from "@remotion/google-fonts/Inter";
@@ -14,6 +15,15 @@ import { getInfo as getSansInfo } from "@remotion/google-fonts/NotoSansSC";
 import { getInfo as getSerifInfo } from "@remotion/google-fonts/NotoSerifSC";
 import { ALL_TEXT } from "../src/film/timeline.ts";
 import { INTER_DIR, localFontPath, MONO_DIR, NOTO_DIR, notoSubsetsCjkFirst, SERIF_DIR } from "../src/lib/fonts/font-subsets.ts";
+
+// Behind a proxy (the claude.ai cloud container) Node's fetch only uses it when
+// this variable is set at startup, so start once more with it set. Doing it here
+// keeps `npm run fonts` free of shell syntax that Windows does not understand.
+if (process.env.HTTPS_PROXY && !process.env.NODE_USE_ENV_PROXY) {
+  const env = { ...process.env, NODE_USE_ENV_PROXY: "1" };
+  const again = spawnSync(process.execPath, [...process.execArgv, ...process.argv.slice(1)], { stdio: "inherit", env });
+  process.exit(again.status ?? 1);
+}
 
 const inter = getInterInfo();
 const mono = getMonoInfo();

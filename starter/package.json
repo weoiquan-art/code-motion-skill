@@ -24,10 +24,10 @@
   "scripts": {
     "dev": "remotion studio",
     "lint": "eslint src && tsc",
-    "fonts": "NODE_USE_ENV_PROXY=1 node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/fetch-fonts.ts",
+    "fonts": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/fetch-fonts.ts",
     "audio": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-audio.ts",
     "stills": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/render-stills.ts",
-    "render:cloud": "remotion render src/index.ts --browser-executable=/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell",
+    "render:cloud": "remotion render src/index.ts",
     "render": "npm run render:cloud -- Film out/film.mp4",
     "check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-av.ts out/film.mp4 check.json"
   }

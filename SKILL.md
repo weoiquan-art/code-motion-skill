@@ -7,9 +7,9 @@ description: 用代码（Remotion）做视频时必读并调用：动态图形�
 
 **用法：** 用代码做任何一条视频之前，先读完本文件；按需要再读 `references/` 里对应的一份。能用 `library/` 里现成的，就复制过去用，不要重写。
 
-**分工：** 本 skill 只管“画面和声音由代码生成”的片子。用 Seedance 等视频模型生成的片子，写提示词归 jin-seedance-prompt-logic 和各分支 skill。片子本身做在 JIN 的仓库里（目前是 `weoiquan-art/JIN-motion-`），每条片子的案例记录也在那个仓库的 `docs/cases/`。
+**分工：** 本 skill 只管“画面和声音由代码生成”的片子。用 Seedance 等视频模型生成的片子，写提示词归 jin-prompt-master-router 和各分支 skill（仓库 `prompit-logic` 的 `gemini-skills/`）。片子本身做在 JIN 的仓库里（目前是 `weoiquan-art/JIN-motion-`），每条片子的案例记录也在那个仓库的 `docs/cases/`。
 
-**出处标签：** 经验都来自 JIN-motion- 的四条片子（Intro、IntroV2、IntroFree、北海宣传片），每条只做过一次；“北海片”的经验 JIN 还没评价成片。都是做法，不是定律；JIN 当次说的话优先。
+**出处标签：** 经验都来自 JIN-motion- 的六条片子（Intro、IntroV2、IntroFree、北海宣传片、槟城大桥、七声 Merdeka），用过几次看每条后面的标签，没标签的只做过一次；“北海片”的经验 JIN 还没评价成片。都是做法，不是定律；JIN 当次说的话优先。
 
 ## 一、每次的流程
 
@@ -34,7 +34,7 @@ description: 用代码（Remotion）做视频时必读并调用：动态图形�
 
 ## 三、环境（claude.ai 云端容器）
 
-- Remotion 4.0.532；渲染用 `--browser-executable=/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell`（起步模板的 `render:cloud` 已写好），不要 `playwright install`。
+- Remotion 4.0.532；浏览器由起步模板自己选：云端用现成的 `/opt/pw-browsers/chromium_headless_shell`，别的电脑由 Remotion 自己下载。不要 `playwright install`。
 - Node 22 直接跑 `.ts`：`node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/x.ts`。下载走代理要 `NODE_USE_ENV_PROXY=1`。
 - 成片放 `out/`（在 `.gitignore` 里），提交用 `git add -f`；单个文件小于 100 MB。
 
